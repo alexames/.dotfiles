@@ -1,5 +1,12 @@
 
-Get-ChildItem -Recurse -Directory ~/Programming/vcpkg/installed/x64-windows/tools | ForEach-Object { $env:PATH += ";$($_.FullName)" }
+# Put the tools vcpkg packages ship on PATH. Set VCPKG_ROOT (the vcpkg clone's
+# root folder, the same variable vcpkg itself reads) to enable this.
+if ($env:VCPKG_ROOT) {
+  $vcpkgTools = Join-Path $env:VCPKG_ROOT 'installed\x64-windows\tools'
+  if (Test-Path $vcpkgTools) {
+    Get-ChildItem -Recurse -Directory $vcpkgTools | ForEach-Object { $env:PATH += ";$($_.FullName)" }
+  }
+}
 
 New-Alias -Name g4 -Value p4
 
